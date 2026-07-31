@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Montage Vidéo - Élévation Académie</title>
+    <!-- Favicon pou ba navigatè a -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/certificate.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --heading-color: #1a365d;
+            --label-color: #2d3748;
+            --input-bg: #ffffff;
+            --input-border: #cbd5e0;
+            --input-text: #333333;
+            --question-bg: #f7fafc;
+            --btn-bg: #2b6cb0;
+            --btn-hover: #2c5282;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a202c;
+            --container-bg: #2d3748;
+            --text-color: #f7fafc;
+            --heading-color: #63b3ed;
+            --label-color: #e2e8f0;
+            --input-bg: #4a5568;
+            --input-border: #718096;
+            --input-text: #ffffff;
+            --question-bg: #1a202c;
+            --btn-bg: #3182ce;
+            --btn-hover: #2b6cb0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 600px;
+            background: var(--container-bg);
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: 2px solid var(--input-border);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--heading-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--label-color);
+        }
+
+        input[type="text"], input[type="email"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--input-border);
+            background-color: var(--input-bg);
+            color: var(--input-text);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 90px;
+        }
+
+        .btn {
+            background-color: var(--btn-bg);
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            box-sizing: border-box;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .question-block {
+            background: var(--question-bg);
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #3182ce;
+        }
+
+        .question-block.correct-border {
+            border-left-color: #38a169;
+        }
+
+        .question-block.incorrect-border {
+            border-left-color: #e53e3e;
+        }
+
+        .question-block p {
+            font-weight: 600;
+            margin-top: 0;
+            color: var(--text-color);
+        }
+
+        .question-block label {
+            font-weight: normal;
+            display: inline;
+            margin-left: 8px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .correction-mark {
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .text-success { color: #38a169; }
+        .text-danger { color: #e53e3e; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .alert-box {
+            background-color: #fff5f5;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #feb2b2;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .success-box {
+            background-color: #f0fff4;
+            color: #22543d;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #c6f6d5;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3182ce;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Mode Sombre</button>
+
+    <!-- Etap 1: Fòmilè Enskripsyon (Mete anndan yon form pou pèmèt touche Enter tou) -->
+    <div id="registration-section">
+        <h2>Évaluation : Montage Vidéo</h2>
+        <p style="text-align: center; font-size: 14px; margin-bottom: 25px; opacity: 0.8;">Entrez vos informations pour commencer l'examen.</p>
+        
+        <form id="regForm" onsubmit="event.preventDefault(); startExam();">
+            <div class="form-group">
+                <label for="fullname">Nom Complet :</label>
+                <input type="text" id="fullname" placeholder="Votre nom et prénom" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Adresse Email :</label>
+                <input type="email" id="email" placeholder="exemple@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Numéro de Téléphone :</label>
+                <input type="tel" id="phone" placeholder="+509 ..." required>
+            </div>
+            <button type="submit" class="btn">Commencer l'Examen</button>
+        </form>
+    </div>
+
+    <!-- Etap 2: Kesyonè Egzamen an -->
+    <div id="exam-section" class="hidden">
+        <h2>Examen : Montage Vidéo</h2>
+        <form id="quizForm" onsubmit="event.preventDefault();">
+            
+            <div class="question-block" id="block-q1">
+                <p>1. Quelle est la première étape avant de commencer un montage vidéo ?</p>
+                <label><input type="radio" name="q1" value="A"> A. Exporter la vidéo</label><br>
+                <label><input type="radio" name="q1" value="B"> B. Importer les fichiers dans le logiciel</label><br>
+                <label><input type="radio" name="q1" value="C"> C. Ajouter de la musique</label><br>
+                <label><input type="radio" name="q1" value="D"> D. Fermer le logiciel</label>
+                <span id="feedback-q1" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q2">
+                <p>2. Quel raccourci permet généralement d'annuler la dernière action ?</p>
+                <label><input type="radio" name="q2" value="A"> A. Ctrl + Z</label><br>
+                <label><input type="radio" name="q2" value="B"> B. Ctrl + C</label><br>
+                <label><input type="radio" name="q2" value="C"> C. Ctrl + V</label><br>
+                <label><input type="radio" name="q2" value="D"> D. Ctrl + X</label>
+                <span id="feedback-q2" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q3">
+                <p>3. À quoi sert la timeline ?</p>
+                <label><input type="radio" name="q3" value="A"> A. À enregistrer le projet</label><br>
+                <label><input type="radio" name="q3" value="B"> B. À créer un dossier</label><br>
+                <label><input type="radio" name="q3" value="C"> C. À organiser les vidéos, les images et les sons</label><br>
+                <label><input type="radio" name="q3" value="D"> D. À installer le logiciel</label>
+                <span id="feedback-q3" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q4">
+                <p>4. Pourquoi utilise-t-on les transitions ?</p>
+                <label><input type="radio" name="q4" value="A"> A. Pour augmenter le volume</label><br>
+                <label><input type="radio" name="q4" value="B"> B. Pour supprimer les vidéos</label><br>
+                <label><input type="radio" name="q4" value="C"> C. Pour rendre le passage entre deux séquences plus fluide</label><br>
+                <label><input type="radio" name="q4" value="D"> D. Pour fermer le projet</label>
+                <span id="feedback-q4" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q5">
+                <p>5. Quel élément permet d'améliorer la qualité sonore d'une vidéo ?</p>
+                <label><input type="radio" name="q5" value="A"> A. Une image</label><br>
+                <label><input type="radio" name="q5" value="B"> B. Un logo</label><br>
+                <label><input type="radio" name="q5" value="C"> C. Un bon microphone et un réglage du son</label><br>
+                <label><input type="radio" name="q5" value="D"> D. Une souris</label>
+                <span id="feedback-q5" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q6">
+                <p>6. Quel format est recommandé pour publier une vidéo sur les réseaux sociaux ?</p>
+                <label><input type="radio" name="q6" value="A"> A. PDF</label><br>
+                <label><input type="radio" name="q6" value="B"> B. DOCX</label><br>
+                <label><input type="radio" name="q6" value="C"> C. PNG</label><br>
+                <label><input type="radio" name="q6" value="D"> D. MP4</label>
+                <span id="feedback-q6" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q7">
+                <p>7. Que faut-il faire avant d'exporter une vidéo ?</p>
+                <label><input type="radio" name="q7" value="A"> A. Éteindre l'ordinateur</label><br>
+                <label><input type="radio" name="q7" value="B"> B. Vérifier que le montage est terminé</label><br>
+                <label><input type="radio" name="q7" value="C"> C. Supprimer les fichiers</label><br>
+                <label><input type="radio" name="q7" value="D"> D. Désinstaller le logiciel</label>
+                <span id="feedback-q7" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q8">
+                <p>8. Pourquoi faut-il sauvegarder son projet régulièrement ?</p>
+                <label><input type="radio" name="q8" value="A"> A. Pour ralentir l'ordinateur</label><br>
+                <label><input type="radio" name="q8" value="B"> B. Pour supprimer le projet</label><br>
+                <label><input type="radio" name="q8" value="C"> C. Pour changer le format vidéo</label><br>
+                <label><input type="radio" name="q8" value="D"> D. Pour éviter de perdre son travail</label>
+                <span id="feedback-q8" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q9">
+                <p>9. Quel est le principal avantage d'ajouter des titres à une vidéo ?</p>
+                <label><input type="radio" name="q9" value="A"> A. Réduire la taille du fichier</label><br>
+                <label><input type="radio" name="q9" value="B"> B. Changer la couleur de l'écran</label><br>
+                <label><input type="radio" name="q9" value="C"> C. Donner des informations et améliorer la compréhension</label><br>
+                <label><input type="radio" name="q9" value="D"> D. Accélérer l'ordinateur</label>
+                <span id="feedback-q9" class="correction-mark"></span>
+            </div>
+
+            <div class="question-block" id="block-q10">
+                <p>10. Une fois la vidéo exportée, que faut-il faire ?</p>
+                <label><input type="radio" name="q10" value="A"> A. Effacer immédiatement le projet</label><br>
+                <label><input type="radio" name="q10" value="B"> B. Désinstaller le logiciel</label><br>
+                <label><input type="radio" name="q10" value="C"> C. Vérifier que la vidéo se lit correctement avant de la partager</label><br>
+                <label><input type="radio" name="q10" value="D"> D. Formater l'ordinateur</label>
+                <span id="feedback-q10" class="correction-mark"></span>
+            </div>
+
+            <!-- Kesyon 11 (Repons Pèsonèl) -->
+            <div class="question-block" id="block-q11">
+                <p>11. Qu'est-ce qu'un logiciel de montage vidéo vous permet de faire ? (Répondez brièvement)</p>
+                <textarea id="q11" placeholder="Écrivez votre réponse ici (en français ou en créole)..."></textarea>
+                <span id="feedback-q11" class="correction-mark"></span>
+            </div>
+
+            <!-- Kesyon 12 (Repons Pèsonèl) -->
+            <div class="question-block" id="block-q12">
+                <p>12. Citez 3 logiciels de montage vidéo professionnels que vous connaissez.</p>
+                <textarea id="q12" placeholder="Écrivez les noms des logiciels ici..."></textarea>
+                <span id="feedback-q12" class="correction-mark"></span>
+            </div>
+
+            <button type="button" class="btn" onclick="submitExam()">Soumettre l'Examen</button>
+        </form>
+    </div>
+
+    <!-- Etap 3: Rejè si nòt la < 70% (Echwe) -->
+    <div id="fail-section" class="hidden">
+        <div class="alert-box">
+            Vous n'avez pas réussi l'examen (moins de 70%). Veuillez réessayer.
+        </div>
+        <p id="fail-score-text" style="text-align: center; font-size: 16px; font-weight: 600; margin-bottom: 20px;"></p>
+        <button type="button" class="btn" onclick="retryExam()">Recommencer l'Examen</button>
+    </div>
+
+    <!-- Etap 4: Tann jenerasyon -->
+    <div id="loading-section" class="hidden" style="text-align: center;">
+        <div class="loader"></div>
+        <p style="font-weight: 600; color: var(--heading-color);">Traitement en cours, veuillez patienter...</p>
+    </div>
+
+    <!-- Etap 5: Siksè -->
+    <div id="success-section" class="hidden">
+        <div class="success-box">
+            <h2 style="color: #22543d; margin-top:0;">Félicitations <span id="success-name"></span> !</h2>
+            <p>Vous avez réussi l'examen avec succès.</p>
+        </div>
+        <a id="download-cert-btn" href="#" target="_blank" class="btn" style="background-color: #2f855a; margin-top: 15px;">Voir mon certificat</a>
+    </div>
+</div>
+
+<script>
+    const correctAnswers = {
+        q1: 'B', q2: 'A', q3: 'C', q4: 'C', q5: 'C',
+        q6: 'D', q7: 'B', q8: 'D', q9: 'C', q10: 'C'
+    };
+
+    let userInfo = {};
+    const googleScriptURL = "https://script.google.com/macros/s/AKfycbzbJNSAUWkWZv_scuBYcPrckfnzqGSG3Vnj6mtLHojWpJVdQmZyd2f9YrLOInGQbQ6P/exec";
+
+    window.onload = function() {
+        const savedUser = localStorage.getItem('elevation_passed_user');
+        if (savedUser) {
+            userInfo = JSON.parse(savedUser);
+            document.getElementById('registration-section').classList.add('hidden');
+            document.getElementById('success-name').innerText = userInfo.fullname;
+            if (userInfo.certUrl) {
+                document.getElementById('download-cert-btn').href = userInfo.certUrl;
+            }
+            document.getElementById('success-section').classList.remove('hidden');
+        }
+    };
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('theme-btn');
+        if (html.getAttribute('data-theme') === 'dark') {
+            html.removeAttribute('data-theme');
+            themeBtn.innerText = "🌙 Mode Sombre";
+        } else {
+            html.setAttribute('data-theme', 'dark');
+            themeBtn.innerText = "☀️ Mode Clair";
+        }
+    }
+
+    function startExam() {
+        const fullname = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        if (!fullname || !email || !phone) {
+            alert('Veuillez remplir tous les champs.');
+            return;
+        }
+
+        userInfo = { fullname, email, phone };
+        document.getElementById('registration-section').classList.add('hidden');
+        document.getElementById('exam-section').classList.remove('hidden');
+    }
+
+    function submitExam() {
+        let score = 0;
+        let total = 12;
+
+        // 1. Tcheke 10 premye kesyon yo (QCM)
+        for (let key in correctAnswers) {
+            const block = document.getElementById(`block-${key}`);
+            const feedback = document.getElementById(`feedback-${key}`);
+            block.classList.remove('correct-border', 'incorrect-border');
+            feedback.innerText = '';
+
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+            if (selected) {
+                if (selected.value === correctAnswers[key]) {
+                    score++;
+                    block.classList.add('correct-border');
+                    feedback.className = "correction-mark text-success";
+                    feedback.innerText = "✔ Bonne réponse";
+                } else {
+                    block.classList.add('incorrect-border');
+                    feedback.className = "correction-mark text-danger";
+                    feedback.innerText = `✖ Mauvaise réponse. La bonne réponse était : ${correctAnswers[key]}`;
+                }
+            } else {
+                block.classList.add('incorrect-border');
+                feedback.className = "correction-mark text-danger";
+                feedback.innerText = `✖ Aucune réponse. La bonne réponse était : ${correctAnswers[key]}`;
+            }
+        }
+
+        // 2. Tcheke Kesyon 11
+        const q11Block = document.getElementById('block-q11');
+        const q11Feedback = document.getElementById('feedback-q11');
+        q11Block.classList.remove('correct-border', 'incorrect-border');
+        q11Feedback.innerText = '';
+        
+        const val11 = document.getElementById('q11').value.toLowerCase().trim();
+        const keywords11 = ['koupe', 'ranje', 'rasanble', 'efè', 'son', 'videyo', 'moun', 'fè', 'ajoute', 'couper', 'assembler', 'effets', 'audio', 'video', 'monter', 'modifier', 'titre', 'musique'];
+        let matchCount11 = keywords11.filter(word => val11.includes(word)).length;
+        
+        if (val11.length > 5 && matchCount11 >= 1) {
+            score++;
+            q11Block.classList.add('correct-border');
+            q11Feedback.className = "correction-mark text-success";
+            q11Feedback.innerText = "✔ Bonne réponse (Acceptée)";
+        } else {
+            q11Block.classList.add('incorrect-border');
+            q11Feedback.className = "correction-mark text-danger";
+            q11Feedback.innerText = "✖ Réponse incorrecte ou incomplète.";
+        }
+
+        // 3. Tcheke Kesyon 12
+        const q12Block = document.getElementById('block-q12');
+        const q12Feedback = document.getElementById('feedback-q12');
+        q12Block.classList.remove('correct-border', 'incorrect-border');
+        q12Feedback.innerText = '';
+        
+        const val12 = document.getElementById('q12').value.toLowerCase().trim();
+        const softwares = ['premiere', 'capcut', 'davinci', 'final cut', 'vegas', 'imovie', 'filmora', 'after effects', 'reaper', 'avid'];
+        let foundSoftwares = softwares.filter(sw => val12.includes(sw)).length;
+        
+        if (foundSoftwares >= 1) {
+            score++;
+            q12Block.classList.add('correct-border');
+            q12Feedback.className = "correction-mark text-success";
+            q12Feedback.innerText = "✔ Bonne réponse (Acceptée)";
+        } else {
+            q12Block.classList.add('incorrect-border');
+            q12Feedback.className = "correction-mark text-danger";
+            q12Feedback.innerText = "✖ Réponse incorrecte.";
+        }
+
+        let percentage = Math.round((score / total) * 100);
+        let currentDate = new Date().toLocaleDateString('fr-FR');
+        let statusCertif = percentage >= 70 ? "Obtenu (Certifié)" : "Échoué";
+
+        if (percentage < 70) {
+            document.getElementById('exam-section').classList.add('hidden');
+            document.getElementById('fail-score-text').innerText = `Votre score est de ${score}/12 (${percentage}%). Il faut obtenir au moins 70% pour réussir.`;
+            document.getElementById('fail-section').classList.remove('hidden');
+            return;
+        }
+
+        document.getElementById('exam-section').classList.add('hidden');
+        document.getElementById('loading-section').classList.remove('hidden');
+
+        const dataToSend = {
+            nom: userInfo.fullname,
+            email: userInfo.email,
+            telephone: userInfo.phone,
+            cours: "Montage Vidéo",
+            note: `${score}/12 (${percentage}%)`,
+            certificat: statusCertif,
+            date: currentDate
+        };
+
+        sendDataToServer(dataToSend);
+    }
+
+    async function sendDataToServer(dataToSend) {
+        try {
+            let response = await fetch(googleScriptURL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(dataToSend)
+            });
+            
+            let result = await response.json();
+            document.getElementById('loading-section').classList.add('hidden');
+
+            let certUrl = "";
+            if (result.pdfUrl) {
+                certUrl = result.pdfUrl;
+            } else if (result.lien) {
+                certUrl = result.lien;
+            } else if (result.url) {
+                certUrl = result.url;
+            }
+
+            userInfo.certUrl = certUrl;
+            localStorage.setItem('elevation_passed_user', JSON.stringify(userInfo));
+
+            document.getElementById('success-name').innerText = userInfo.fullname;
+            if (certUrl) {
+                document.getElementById('download-cert-btn').href = certUrl;
+            }
+            document.getElementById('success-section').classList.remove('hidden');
+
+        } catch(err) {
+            console.error(err);
+            document.getElementById('loading-section').classList.add('hidden');
+            alert("Erreur de connexion avec le serveur.");
+            location.reload();
+        }
+    }
+
+    function retryExam() {
+        document.getElementById('quizForm').reset();
+        for (let key in correctAnswers) {
+            const block = document.getElementById(`block-${key}`);
+            const feedback = document.getElementById(`feedback-${key}`);
+            block.classList.remove('correct-border', 'incorrect-border');
+            feedback.innerText = '';
+        }
+        document.getElementById('block-q11').classList.remove('correct-border', 'incorrect-border');
+        document.getElementById('feedback-q11').innerText = '';
+        document.getElementById('block-q12').classList.remove('correct-border', 'incorrect-border');
+        document.getElementById('feedback-q12').innerText = '';
+
+        document.getElementById('fail-section').classList.add('hidden');
+        document.getElementById('exam-section').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
